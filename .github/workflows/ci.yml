@@ -84,8 +84,8 @@ jobs:
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
-  docker:
-    name: Docker build + security scan
+  docker-build:
+    name: Docker build
     needs: quality
     runs-on: ubuntu-latest
     steps:
@@ -93,6 +93,30 @@ jobs:
 
       - name: Build da imagem
         run: docker build -t wowsm-frontend:ci .
+
+      - name: Salvar imagem
+        run: docker save wowsm-frontend:ci -o "$RUNNER_TEMP/wowsm-frontend.tar"
+
+      - name: Upload da imagem
+        uses: actions/upload-artifact@v4
+        with:
+          name: wowsm-frontend-image
+          path: ${{ runner.temp }}/wowsm-frontend.tar
+          retention-days: 1
+
+  security-scan:
+    name: Security scan (Trivy)
+    needs: docker-build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download da imagem
+        uses: actions/download-artifact@v4
+        with:
+          name: wowsm-frontend-image
+          path: ${{ runner.temp }}
+
+      - name: Carregar imagem
+        run: docker load -i "$RUNNER_TEMP/wowsm-frontend.tar"
 
       - name: Trivy (vulnerabilidades HIGH/CRITICAL)
         uses: aquasecurity/trivy-action@v0.36.0
