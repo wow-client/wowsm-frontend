@@ -55,6 +55,8 @@ jobs:
   sonar:
     name: SonarQube Cloud
     needs: quality
+    # SonarQube Cloud (plano atual) só permite análise de PRs e da branch principal.
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -74,7 +76,7 @@ jobs:
         run: npm run test:coverage
 
       - name: Sonar scan
-        uses: SonarSource/sonarqube-scan-action@v4
+        uses: SonarSource/sonarqube-scan-action@v9
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
@@ -84,8 +86,8 @@ jobs:
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
-  docker:
-    name: Docker build + security scan
+  docker-build:
+    name: Docker build
     needs: quality
     runs-on: ubuntu-latest
     steps:
@@ -94,8 +96,32 @@ jobs:
       - name: Build da imagem
         run: docker build -t wowsm-frontend:ci .
 
+      - name: Salvar imagem
+        run: docker save wowsm-frontend:ci -o "$RUNNER_TEMP/wowsm-frontend.tar"
+
+      - name: Upload da imagem
+        uses: actions/upload-artifact@v4
+        with:
+          name: wowsm-frontend-image
+          path: ${{ runner.temp }}/wowsm-frontend.tar
+          retention-days: 1
+
+  security-scan:
+    name: Security scan (Trivy)
+    needs: docker-build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download da imagem
+        uses: actions/download-artifact@v4
+        with:
+          name: wowsm-frontend-image
+          path: ${{ runner.temp }}
+
+      - name: Carregar imagem
+        run: docker load -i "$RUNNER_TEMP/wowsm-frontend.tar"
+
       - name: Trivy (vulnerabilidades HIGH/CRITICAL)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: wowsm-frontend:ci
           format: table
