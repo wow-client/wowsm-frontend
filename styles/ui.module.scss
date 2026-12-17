@@ -1,0 +1,131 @@
+@use "./tokens" as *;
+
+.pageHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.pageTitle {
+  margin: 0;
+  font-size: 22px;
+}
+
+.pageSubtitle {
+  margin: 4px 0 0;
+  color: $muted;
+  font-size: 13px;
+}
+
+.card {
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: $radius;
+  padding: 18px;
+}
+
+.cardTitle {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.grid3 {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.stat {
+  font-size: 28px;
+  font-weight: 700;
+  color: $primary;
+}
+
+.muted {
+  color: $muted;
+}
+
+.button {
+  padding: 8px 14px;
+  background: $primary;
+  color: #000;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+.buttonSecondary {
+  @extend .button;
+  background: $surface-2;
+  color: $text;
+  border: 1px solid $border;
+}
+
+.buttonDanger {
+  @extend .button;
+  background: $danger;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  background: $surface-2;
+  color: $muted;
+}
+
+.badgeSuccess { @extend .badge; background: rgba(63,185,80,0.15); color: $success; }
+.badgeDanger { @extend .badge; background: rgba(248,81,73,0.15); color: $danger; }
+.badgeInfo { @extend .badge; background: rgba(88,166,255,0.15); color: $info; }
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid $border;
+  }
+  th {
+    color: $muted;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+.input {
+  padding: 8px 10px;
+  background: $bg;
+  border: 1px solid $border;
+  border-radius: 6px;
+  color: $text;
+  outline: none;
+
+  &:focus { border-color: $primary; }
+}
+
+.error {
+  color: $danger;
+  font-size: 13px;
+}
+
+.toast {
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-bottom: 14px;
+  background: rgba(63,185,80,0.12);
+  border: 1px solid rgba(63,185,80,0.4);
+  color: $success;
+}

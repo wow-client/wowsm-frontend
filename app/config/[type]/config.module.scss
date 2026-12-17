@@ -1,0 +1,134 @@
+@use "../../../styles/tokens" as *;
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.search {
+  flex: 1;
+  min-width: 220px;
+  padding: 8px 10px;
+  background: $bg;
+  border: 1px solid $border;
+  border-radius: 6px;
+  color: $text;
+  outline: none;
+
+  &:focus { border-color: $primary; }
+}
+
+.category {
+  margin-bottom: 18px;
+}
+
+.categoryHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.categoryName {
+  font-size: 15px;
+  font-weight: 700;
+  color: $primary;
+}
+
+.categoryDesc {
+  font-size: 12px;
+  color: $muted;
+}
+
+.rows {
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: $radius;
+  overflow: hidden;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 220px;
+  gap: 16px;
+  padding: 12px 14px;
+  border-bottom: 1px solid $border;
+  align-items: center;
+
+  &:last-child { border-bottom: none; }
+  &:hover { background: rgba(255,255,255,0.02); }
+}
+
+.label {
+  font-weight: 600;
+}
+
+.key {
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  color: $muted;
+}
+
+.description {
+  font-size: 12px;
+  color: $muted;
+  margin-top: 2px;
+}
+
+.valueInput {
+  width: 100%;
+  padding: 8px 10px;
+  background: $bg;
+  border: 1px solid $border;
+  border-radius: 6px;
+  color: $text;
+  outline: none;
+
+  &:focus { border-color: $primary; }
+}
+
+.changed {
+  border-color: $primary !important;
+  background: rgba(240,185,11,0.08);
+}
+
+.raw {
+  width: 100%;
+  min-height: 500px;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 14px;
+  background: $bg;
+  color: $text;
+  border: 1px solid $border;
+  border-radius: $radius;
+  outline: none;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.tab {
+  padding: 8px 14px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: $muted;
+  cursor: pointer;
+
+  &:hover { color: $text; }
+}
+
+.tabActive {
+  @extend .tab;
+  background: $surface-2;
+  border-color: $border;
+  color: $primary;
+}

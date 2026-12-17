@@ -1,0 +1,99 @@
+@use "../styles/tokens" as *;
+
+.shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  background: $surface;
+  border-right: 1px solid $border;
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px 18px;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  color: $primary;
+}
+
+.brandIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, $primary, $primary-dark);
+  color: #000;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: $radius;
+  color: $muted;
+  transition: background 0.15s, color 0.15s;
+
+  &:hover {
+    background: $surface-2;
+    color: $text;
+  }
+}
+
+.navActive {
+  background: rgba(240, 185, 11, 0.12);
+  color: $primary;
+  border: 1px solid rgba(240, 185, 11, 0.3);
+}
+
+.navSection {
+  color: $muted;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 16px 12px 6px;
+}
+
+.logout {
+  margin-top: auto;
+  color: $danger;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  text-align: left;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  height: 56px;
+  border-bottom: 1px solid $border;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: $surface;
+}
+
+.content {
+  padding: 24px;
+  overflow: auto;
+}
